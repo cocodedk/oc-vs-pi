@@ -93,6 +93,20 @@ pre code { background: none; padding: 0; color: inherit; }
 footer { padding-block: 2rem 2.5rem; font-size: .86rem; color: var(--muted); }
 footer p { margin: 0; }
 .trademarks { margin-top: .5rem; font-size: .8rem; }
+.chart { margin: 1.5rem 0 0; padding: 1rem 1.1rem 1.15rem; background: var(--card); border: 1px solid var(--rule); }
+.chart figcaption { margin-bottom: .75rem; font: 600 .74rem/1.4 var(--mono); color: var(--muted); }
+.chart-legend { display: flex; gap: 1rem; margin: 0 0 .8rem; font: 600 .76rem/1.2 var(--mono); }
+.chart-legend .oc, .chart-legend .pi { display: inline-flex; align-items: center; gap: .35rem; }
+.chart-legend .oc::before, .chart-legend .pi::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; }
+.chart-legend .oc::before { background: var(--accent); }
+.chart-legend .pi::before { background: var(--teal); }
+.chart-rows { display: grid; gap: .7rem; }
+.chart-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 5rem; gap: .6rem; align-items: center; font: 700 .8rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.chart-bars { display: grid; gap: .25rem; }
+.chart-bar { display: block; height: .55rem; border-radius: 999px; }
+.chart-bar.oc { background: var(--accent); }
+.chart-bar.pi { background: var(--teal); }
+.chart-vals { display: flex; gap: .2rem; justify-content: flex-end; color: var(--muted); font-weight: 600; }
 [dir="rtl"] body { font-family: "Vazirmatn Arabic", "Vazirmatn Latin", Tahoma, sans-serif; }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .eyebrow { letter-spacing: 0; }
 [dir="rtl"] h1 { max-width: 22ch; line-height: 1.18; }

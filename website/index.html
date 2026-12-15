@@ -92,6 +92,17 @@
       <p class="eyebrow">Results</p>
       <h2 id="results-title">Five rounds, side by side</h2>
       <p>Each row is one full run in a fresh repository. Seconds are wall-clock time for the whole agent command; calls counts assistant steps in the JSON event stream.</p>
+      <figure class="chart">
+        <figcaption>Seconds per round</figcaption>
+        <p class="chart-legend" aria-hidden="true"><span class="oc">opencode</span><span class="pi">pi</span></p>
+        <div class="chart-rows" role="img" aria-label="Seconds per round. Round 1: opencode 43, pi 30. Round 2: opencode 16, pi 20. Round 3: opencode 43, pi 23. Round 4: opencode 17, pi 31. Round 5: opencode 26, pi 20.">
+          <div class="chart-row"><span>1</span><div class="chart-bars"><span class="chart-bar oc" style="width:100%"></span><span class="chart-bar pi" style="width:70%"></span></div><span class="chart-vals"><span>43</span><span>/</span><span>30</span></span></div>
+          <div class="chart-row"><span>2</span><div class="chart-bars"><span class="chart-bar oc" style="width:37%"></span><span class="chart-bar pi" style="width:47%"></span></div><span class="chart-vals"><span>16</span><span>/</span><span>20</span></span></div>
+          <div class="chart-row"><span>3</span><div class="chart-bars"><span class="chart-bar oc" style="width:100%"></span><span class="chart-bar pi" style="width:53%"></span></div><span class="chart-vals"><span>43</span><span>/</span><span>23</span></span></div>
+          <div class="chart-row"><span>4</span><div class="chart-bars"><span class="chart-bar oc" style="width:40%"></span><span class="chart-bar pi" style="width:72%"></span></div><span class="chart-vals"><span>17</span><span>/</span><span>31</span></span></div>
+          <div class="chart-row"><span>5</span><div class="chart-bars"><span class="chart-bar oc" style="width:60%"></span><span class="chart-bar pi" style="width:47%"></span></div><span class="chart-vals"><span>26</span><span>/</span><span>20</span></span></div>
+        </div>
+      </figure>
       <div class="table-wrap">
         <table id="results-table" data-model="opencode-go/deepseek-v4.1-flash">
           <caption>Seconds and model calls per run on the same task</caption>
