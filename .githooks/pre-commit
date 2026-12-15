@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# Fast static checks only. The agents themselves need logins and never run here.
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck -S error run.sh boxes/opencode-box boxes/pi-box
+  shellcheck .githooks/pre-commit .githooks/commit-msg .githooks/pre-push scripts/install-hooks.sh
+else
+  echo "pre-commit: shellcheck not installed, skipped" >&2
+fi
+
+if command -v ruff >/dev/null 2>&1; then
+  ruff check --select F,E9 report.py hidden/check.py
+else
+  echo "pre-commit: ruff not installed, skipped" >&2
+fi
+
+python3 -m py_compile report.py hidden/check.py

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>opencode vs pi benchmark</title>
+  <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("fonts/vazirmatn-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #15171a;
+      color: #f4f1e9;
+      font-family: "Vazirmatn", system-ui, sans-serif;
+    }
+    .frame { height: 100%; padding: 46px 58px 40px; display: flex; flex-direction: column; }
+    .top { display: flex; justify-content: space-between; align-items: center; font: 700 17px/1 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .mark { width: 13px; height: 13px; border-radius: 50%; background: #c84924; }
+    .top .tag { color: #8f969e; }
+    .main { flex: 1; display: grid; grid-template-columns: 1.22fr 1fr; gap: 46px; align-items: center; padding-block: 26px; }
+    h1 { font-size: 82px; line-height: .94; letter-spacing: -.04em; font-weight: 850; }
+    h1 .vs { color: #e8663d; }
+    .sub { margin-top: 22px; max-width: 560px; font-size: 24px; line-height: 1.38; color: #d9d5ca; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .chips span { border: 1px solid #4b5057; border-radius: 999px; padding: 7px 14px; font: 600 15px/1.2 ui-monospace, monospace; color: #e9e5da; }
+    .panel { background: #1d2024; border: 1px solid #34383e; border-radius: 8px; padding: 22px 24px; }
+    .panel-head { display: flex; justify-content: space-between; margin-bottom: 18px; font: 600 14px/1 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #9aa1a9; }
+    .legend { display: flex; gap: 14px; }
+    .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    .oc { color: #e8663d; }
+    .pi { color: #3ba3a8; }
+    .row { display: grid; grid-template-columns: 28px 1fr 76px; gap: 10px; align-items: center; margin-bottom: 13px; font: 700 14px/1 ui-monospace, monospace; }
+    .bars { display: grid; gap: 4px; }
+    .bar { height: 10px; border-radius: 5px; }
+    .bar-oc { background: #e8663d; }
+    .bar-pi { background: #3ba3a8; }
+    .vals { text-align: right; color: #c4c0b6; font-weight: 600; }
+    footer { display: flex; justify-content: space-between; border-top: 1px solid #30343a; padding-top: 17px; font: 600 16px/1 ui-monospace, monospace; color: #8f969e; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span> opencode vs pi benchmark</div>
+      <div class="tag">Field note 01</div>
+    </div>
+    <div class="main">
+      <div>
+        <h1>opencode <span class="vs">vs</span> pi</h1>
+        <p class="sub">Five rounds, one Roman numeral task, one model. Both agents passed all 46 hidden checks every time.</p>
+        <div class="chips">
+          <span>5 rounds</span>
+          <span>46/46 hidden checks</span>
+          <span>deepseek-v4.1-flash</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <span>Seconds per round</span>
+          <span class="legend"><span class="oc"><i style="background:#e8663d"></i>opencode</span><span class="pi"><i style="background:#3ba3a8"></i>pi</span></span>
+        </div>
+        <div class="row"><span>1</span><div class="bars"><span class="bar bar-oc" style="width:100%"></span><span class="bar bar-pi" style="width:70%"></span></div><span class="vals">43 / 30</span></div>
+        <div class="row"><span>2</span><div class="bars"><span class="bar bar-oc" style="width:37%"></span><span class="bar bar-pi" style="width:47%"></span></div><span class="vals">16 / 20</span></div>
+        <div class="row"><span>3</span><div class="bars"><span class="bar bar-oc" style="width:100%"></span><span class="bar bar-pi" style="width:53%"></span></div><span class="vals">43 / 23</span></div>
+        <div class="row"><span>4</span><div class="bars"><span class="bar bar-oc" style="width:40%"></span><span class="bar bar-pi" style="width:72%"></span></div><span class="vals">17 / 31</span></div>
+        <div class="row"><span>5</span><div class="bars"><span class="bar bar-oc" style="width:60%"></span><span class="bar bar-pi" style="width:47%"></span></div><span class="vals">26 / 20</span></div>
+      </div>
+    </div>
+    <footer>
+      <span>Built by Babak Bandpey · cocode.dk · linkedin.com/in/babakbandpey</span>
+      <span>oc-vs-pi.cocode.dk</span>
+    </footer>
+  </div>
+</body>
+</html>

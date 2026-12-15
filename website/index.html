@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- SEO keywords:
+       primary:   opencode vs pi benchmark
+       secondary: coding agent benchmark, AI coding agent comparison, opencode vs pi
+       intent:    informational
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>opencode vs pi benchmark: five rounds, one task | Cocode</title>
+  <meta name="description" content="A small benchmark that runs opencode and pi in sandboxes on the same Roman numeral task, five times, and compares time, calls, tokens and cost.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oc-vs-pi.cocode.dk/">
+  <link rel="alternate" hreflang="en" href="https://oc-vs-pi.cocode.dk/">
+  <link rel="alternate" hreflang="fa" href="https://oc-vs-pi.cocode.dk/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://oc-vs-pi.cocode.dk/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="opencode vs pi benchmark">
+  <meta property="og:title" content="opencode vs pi benchmark: five rounds, one task | Cocode">
+  <meta property="og:description" content="Both agents passed all 46 hidden checks in five rounds on one task. See the timings, model calls, token counts and reported cost, plus how to rerun it.">
+  <meta property="og:url" content="https://oc-vs-pi.cocode.dk/">
+  <meta property="og:image" content="https://oc-vs-pi.cocode.dk/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="opencode vs pi benchmark card with five round timings and 46/46 hidden checks.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="opencode vs pi benchmark: five rounds, one task | Cocode">
+  <meta name="twitter:description" content="Both agents passed all 46 hidden checks in five rounds on one task. See the timings, model calls, token counts and reported cost, plus how to rerun it.">
+  <meta name="twitter:image" content="https://oc-vs-pi.cocode.dk/og.png">
+  <meta name="twitter:image:alt" content="opencode vs pi benchmark card with five round timings and 46/46 hidden checks.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "oc-vs-pi",
+    "description": "A small benchmark harness that runs the coding agents opencode and pi in sandboxes on the same Roman numeral task and reports seconds, model calls, tokens, reported cost and 46 hidden checks.",
+    "url": "https://oc-vs-pi.cocode.dk/",
+    "downloadUrl": "https://github.com/cocodedk/oc-vs-pi",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Babak Bandpey",
+      "url": "https://cocode.dk",
+      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+    },
+    "codeRepository": "https://github.com/cocodedk/oc-vs-pi"
+  }
+  </script>
+  <script src="webmcp.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>opencode vs pi</a>
+      <nav aria-label="Main">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="https://github.com/cocodedk/oc-vs-pi">GitHub</a>
+        <a href="fa/" class="lang-switch" lang="fa" hreflang="fa">فارسی</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">Field note 01 · 5 rounds · 1 task · 1 model</p>
+      <h1 id="title">opencode <span class="vs">vs</span> pi benchmark on one boxed task</h1>
+      <p class="lead">We ran two coding agents on the same small Python task, each in its own sandbox, and repeated it five times. Both passed all 46 hidden checks every round. Here are the timings, calls, tokens and reported cost; we are not declaring a winner.</p>
+      <ul class="chips">
+        <li>5 rounds</li>
+        <li>46/46 hidden checks, both</li>
+        <li>opencode-go/deepseek-v4.1-flash</li>
+        <li>max thinking</li>
+      </ul>
+      <p class="byline">Built by <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a>. Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a>.</p>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <p class="eyebrow">Method</p>
+      <h2 id="method-title">What we measured</h2>
+      <p>The task asks for <code>roman.py</code> and <code>test_roman.py</code> using only the Python standard library: <code>to_roman</code> converts 1 to 3999 into standard subtractive form, <code>from_roman</code> converts back, and invalid input raises <code>ValueError</code>. Each run starts in a fresh git repository copied from <code>seed/</code>, and both agents get the same model: <code>opencode-go/deepseek-v4.1-flash</code> with max thinking.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">opencode</span>
+          <h3>Sandbox: boxes/opencode-box</h3>
+          <p>Ran through an opencode-go subscription. Cost is not reported, so the script shows $0.0000. Input per run was roughly 4k to 5k tokens, with 2 to 4 model calls.</p>
+        </article>
+        <article class="card">
+          <span class="tag">pi</span>
+          <h3>Sandbox: boxes/pi-box</h3>
+          <p>Reported cost was about $0.002 per run. Input per run was roughly 8.5k to 9.7k tokens, with 2 to 4 model calls.</p>
+        </article>
+      </div>
+      <div class="note">The 46 hidden checks cover known conversions, a round-trip over every number from 1 to 3999, and <code>ValueError</code> for 7 bad inputs and 14 bad strings. Both agents got 46/46 in all five rounds.</div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <p class="eyebrow">Results</p>
+      <h2 id="results-title">Five rounds, side by side</h2>
+      <p>Each row is one full run in a fresh repository. Seconds are wall-clock time for the whole agent command; calls counts assistant steps in the JSON event stream.</p>
+      <div class="table-wrap">
+        <table id="results-table" data-model="opencode-go/deepseek-v4.1-flash">
+          <caption>Seconds and model calls per run on the same task</caption>
+          <thead>
+            <tr>
+              <th scope="col">Round</th>
+              <th scope="col">opencode s</th>
+              <th scope="col">pi s</th>
+              <th scope="col">opencode calls</th>
+              <th scope="col">pi calls</th>
+              <th scope="col">Hidden checks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-round="1" data-opencode-seconds="43" data-pi-seconds="30" data-opencode-calls="4" data-pi-calls="2" data-hidden-checks="46/46 both"><th scope="row">1</th><td>43</td><td>30</td><td>4</td><td>2</td><td>46/46 both</td></tr>
+            <tr data-round="2" data-opencode-seconds="16" data-pi-seconds="20" data-opencode-calls="3" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">2</th><td>16</td><td>20</td><td>3</td><td>3</td><td>46/46 both</td></tr>
+            <tr data-round="3" data-opencode-seconds="43" data-pi-seconds="23" data-opencode-calls="4" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">3</th><td>43</td><td>23</td><td>4</td><td>3</td><td>46/46 both</td></tr>
+            <tr data-round="4" data-opencode-seconds="17" data-pi-seconds="31" data-opencode-calls="3" data-pi-calls="4" data-hidden-checks="46/46 both"><th scope="row">4</th><td>17</td><td>31</td><td>3</td><td>4</td><td>46/46 both</td></tr>
+            <tr data-round="5" data-opencode-seconds="26" data-pi-seconds="20" data-opencode-calls="3" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">5</th><td>26</td><td>20</td><td>3</td><td>3</td><td>46/46 both</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="legend">
+        <li>Input tokens per run: opencode about 4k to 5k, pi about 8.5k to 9.7k.</li>
+        <li>Reported cost: opencode $0.0000 because the subscription is not reported; pi about $0.002.</li>
+        <li>opencode was faster in rounds 2 and 4, pi in rounds 1, 3 and 5. With five runs on one task and one model, that is a small sample, not a winner.</li>
+        <li>Hidden checks: 46/46 for both agents in every round.</li>
+      </ul>
+    </section>
+
+    <section id="reproduce" aria-labelledby="reproduce-title">
+      <p class="eyebrow">Reproduce</p>
+      <h2 id="reproduce-title">Run it on your machine</h2>
+      <p>Requirements: the <code>opencode</code> CLI and the <code>pi</code> CLI, both logged in, plus the <code>srt</code> sandbox that <code>boxes/opencode-box</code> and <code>boxes/pi-box</code> wrap. Both boxes source <code>agent-box.sh</code> from the agent-sandboxing skill; point them at your copy if the path differs.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <p>Clone the repository.</p>
+            <pre><code>git clone https://github.com/cocodedk/oc-vs-pi.git
+cd oc-vs-pi</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <p>Run both agents on the task. This writes to <code>runs/</code> by default; pass a folder name to keep a named batch.</p>
+            <pre><code>./run.sh
+./run.sh rounds</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <p>Summarize the JSON event streams. <code>report.py</code> prints model, seconds, calls, tokens, reported cost and hidden checks per agent.</p>
+            <pre><code>python3 report.py
+python3 report.py rounds</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <div>
+            <p>Check a produced repository directly with the hidden checks.</p>
+            <pre><code>python3 -I hidden/check.py runs/opencode</code></pre>
+          </div>
+        </li>
+      </ol>
+      <div class="note"><code>runs/</code> and <code>rounds/</code> are git-ignored on purpose: the logs hold private configuration, so they stay on your machine. CI only lints shell and Python because the agents need logins.</div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Apache-2.0 &nbsp;|&nbsp; © 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p>
+    </div>
+  </footer>
+</body>
+</html>
