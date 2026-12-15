@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- SEO keywords:
+       primary:   مقایسه opencode و pi
+       secondary: بنچمارک عامل کدنویسی, opencode vs pi benchmark, مقایسه عاملهای هوش مصنوعی
+       intent:    informational
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقایسه opencode و pi: بنچمارک پنج دورهای کدنویسی | کوکود</title>
+  <meta name="description" content="یک بنچمارک کوچک که opencode و pi را در سندباکس روی یک تسک پایتون مشترک پنج بار اجرا میکند و زمان، تعداد فراخوانی، توکن و هزینه را کنار هم میگذارد.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oc-vs-pi.cocode.dk/fa/">
+  <link rel="alternate" hreflang="en" href="https://oc-vs-pi.cocode.dk/">
+  <link rel="alternate" hreflang="fa" href="https://oc-vs-pi.cocode.dk/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://oc-vs-pi.cocode.dk/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="opencode vs pi benchmark">
+  <meta property="og:title" content="مقایسه opencode و pi: بنچمارک پنج دورهای کدنویسی | کوکود">
+  <meta property="og:description" content="هر دو عامل در پنج دور روی یک تسک، هر ۴۶ بررسی پنهان را پاس کردند. زمانها، فراخوانیها، توکنها و هزینه گزارششده را ببینید و خودتان اجرا کنید.">
+  <meta property="og:url" content="https://oc-vs-pi.cocode.dk/fa/">
+  <meta property="og:image" content="https://oc-vs-pi.cocode.dk/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="کارت مقایسه opencode و pi با زمان پنج دور و ۴۶/۴۶ بررسی پنهان.">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مقایسه opencode و pi: بنچمارک پنج دورهای کدنویسی | کوکود">
+  <meta name="twitter:description" content="هر دو عامل در پنج دور روی یک تسک، هر ۴۶ بررسی پنهان را پاس کردند. زمانها، فراخوانیها، توکنها و هزینه گزارششده را ببینید و خودتان اجرا کنید.">
+  <meta name="twitter:image" content="https://oc-vs-pi.cocode.dk/og.png">
+  <meta name="twitter:image:alt" content="کارت مقایسه opencode و pi با زمان پنج دور و ۴۶/۴۶ بررسی پنهان.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "oc-vs-pi",
+    "description": "یک بنچمارک کوچک که عاملهای کدنویسی opencode و pi را در سندباکس روی یک تسک مشترک عدد رومی اجرا میکند و ثانیه، فراخوانی مدل، توکن، هزینه گزارششده و ۴۶ بررسی پنهان را گزارش میدهد.",
+    "url": "https://oc-vs-pi.cocode.dk/fa/",
+    "downloadUrl": "https://github.com/cocodedk/oc-vs-pi",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS",
+    "inLanguage": "fa",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Babak Bandpey",
+      "url": "https://cocode.dk",
+      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+    },
+    "codeRepository": "https://github.com/cocodedk/oc-vs-pi"
+  }
+  </script>
+  <script src="../webmcp.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوا</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>opencode vs pi</a>
+      <nav aria-label="اصلی">
+        <a href="#method">روش</a>
+        <a href="#results">نتیجهها</a>
+        <a href="#reproduce">بازسازی</a>
+        <a href="https://github.com/cocodedk/oc-vs-pi">GitHub</a>
+        <a href="../" class="lang-switch" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">یادداشت میدانی ۰۱ · ۵ دور · ۱ تسک · ۱ مدل</p>
+      <h1 id="title">مقایسه opencode <span class="vs">و</span> pi روی یک تسک جعبهای</h1>
+      <p class="lead">دو عامل کدنویسی را روی یک تسک کوچک پایتون، هر کدام در سندباکس خودش، اجرا کردیم و پنج بار تکرار کردیم. هر دو در هر پنج دور همه ۴۶ بررسی پنهان را پاس کردند. زمانها، تعداد فراخوانیها، توکنها و هزینه گزارششده را میبینید؛ برندهای اعلام نمیکنیم.</p>
+      <ul class="chips">
+        <li>۵ دور</li>
+        <li>۴۶/۴۶ بررسی پنهان، هر دو</li>
+        <li>opencode-go/deepseek-v4.1-flash</li>
+        <li>حداکثر تفکر</li>
+      </ul>
+      <p class="byline">ساختهشده در <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a>. ایجادشده توسط <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">بابک بندپی</a>.</p>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <p class="eyebrow">روش</p>
+      <h2 id="method-title">چه چیزی را اندازه گرفتیم</h2>
+      <p>تسک این است: نوشتن <code>roman.py</code> و <code>test_roman.py</code> فقط با کتابخانه استاندارد پایتون. <code>to_roman</code> عدد ۱ تا ۳۹۹۹ را به شکل تفریقی استاندارد تبدیل میکند، <code>from_roman</code> برعکسش را برمیگرداند و ورودی نامعتبر <code>ValueError</code> میدهد. هر اجرا در یک مخزن گیت تازه شروع میشود که از <code>seed/</code> کپی شده است و مدل هر دو عامل یکی است: <code>opencode-go/deepseek-v4.1-flash</code> با حداکثر تفکر.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">opencode</span>
+          <h3>سندباکس: boxes/opencode-box</h3>
+          <p>از طریق اشتراک opencode-go اجرا شد. هزینهاش گزارش نمیشود، پس اسکریپت ۰٫۰۰۰۰ دلار نشان میدهد. ورودی هر اجرا حدود ۴ تا ۵ هزار توکن بود، با ۲ تا ۴ فراخوانی مدل.</p>
+        </article>
+        <article class="card">
+          <span class="tag">pi</span>
+          <h3>سندباکس: boxes/pi-box</h3>
+          <p>هزینه گزارششده هر اجرا حدود ۰٫۰۰۲ دلار بود. ورودی هر اجرا حدود ۸٫۵ تا ۹٫۷ هزار توکن بود، با ۲ تا ۴ فراخوانی مدل.</p>
+        </article>
+      </div>
+      <div class="note">۴۶ بررسی پنهان شامل تبدیلهای شناختهشده، رفتوبرگشت روی همه اعداد ۱ تا ۳۹۹۹ و <code>ValueError</code> برای ۷ ورودی بد و ۱۴ رشته بد است. هر دو عامل در هر پنج دور ۴۶/۴۶ گرفتند.</div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <p class="eyebrow">نتیجهها</p>
+      <h2 id="results-title">پنج دور، کنار هم</h2>
+      <p>هر سطر یک اجرای کامل در یک مخزن تازه است. ثانیهها زمان واقعی کل فرمان عامل است؛ فراخوانیها تعداد گامهای دستیار در جریان رویداد JSON را میشمارند.</p>
+      <div class="table-wrap">
+        <table id="results-table" data-model="opencode-go/deepseek-v4.1-flash">
+          <caption>ثانیه و تعداد فراخوانی مدل در هر اجرا روی یک تسک</caption>
+          <thead>
+            <tr>
+              <th scope="col">دور</th>
+              <th scope="col">opencode (ثانیه)</th>
+              <th scope="col">pi (ثانیه)</th>
+              <th scope="col">فراخوانی opencode</th>
+              <th scope="col">فراخوانی pi</th>
+              <th scope="col">بررسیهای پنهان</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-round="1" data-opencode-seconds="43" data-pi-seconds="30" data-opencode-calls="4" data-pi-calls="2" data-hidden-checks="46/46 both"><th scope="row">۱</th><td>۴۳</td><td>۳۰</td><td>۴</td><td>۲</td><td>۴۶/۴۶ هر دو</td></tr>
+            <tr data-round="2" data-opencode-seconds="16" data-pi-seconds="20" data-opencode-calls="3" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">۲</th><td>۱۶</td><td>۲۰</td><td>۳</td><td>۳</td><td>۴۶/۴۶ هر دو</td></tr>
+            <tr data-round="3" data-opencode-seconds="43" data-pi-seconds="23" data-opencode-calls="4" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">۳</th><td>۴۳</td><td>۲۳</td><td>۴</td><td>۳</td><td>۴۶/۴۶ هر دو</td></tr>
+            <tr data-round="4" data-opencode-seconds="17" data-pi-seconds="31" data-opencode-calls="3" data-pi-calls="4" data-hidden-checks="46/46 both"><th scope="row">۴</th><td>۱۷</td><td>۳۱</td><td>۳</td><td>۴</td><td>۴۶/۴۶ هر دو</td></tr>
+            <tr data-round="5" data-opencode-seconds="26" data-pi-seconds="20" data-opencode-calls="3" data-pi-calls="3" data-hidden-checks="46/46 both"><th scope="row">۵</th><td>۲۶</td><td>۲۰</td><td>۳</td><td>۳</td><td>۴۶/۴۶ هر دو</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="legend">
+        <li>توکن ورودی هر اجرا: opencode حدود ۴ تا ۵ هزار، pi حدود ۸٫۵ تا ۹٫۷ هزار.</li>
+        <li>هزینه گزارششده: opencode ۰٫۰۰۰۰ دلار چون اشتراک گزارش نمیشود؛ pi حدود ۰٫۰۰۲ دلار.</li>
+        <li>opencode در دورهای ۲ و ۴ سریعتر بود و pi در دورهای ۱، ۳ و ۵. با پنج اجرا روی یک تسک و یک مدل، این نمونه کوچکی است و برندهای تعیین نمیکند.</li>
+        <li>بررسیهای پنهان: ۴۶/۴۶ برای هر دو عامل در همه دورها.</li>
+      </ul>
+    </section>
+
+    <section id="reproduce" aria-labelledby="reproduce-title">
+      <p class="eyebrow">بازسازی</p>
+      <h2 id="reproduce-title">روی دستگاه خودتان اجرا کنید</h2>
+      <p>پیشنیازها: ابزار خط فرمان <code>opencode</code> و <code>pi</code> که هر دو وارد حساب شده باشند، بهعلاوه سندباکس <code>srt</code> که <code>boxes/opencode-box</code> و <code>boxes/pi-box</code> روی آن سوار شدهاند. هر دو جعبه <code>agent-box.sh</code> را از مهارت agent-sandboxing بارگذاری میکنند؛ اگر مسیر فرق دارد، آنها را به نسخه خودتان اشاره دهید. اول در هر دو عامل یک مدل و یک سطح تفکر را انتخاب کنید: <code>run.sh</code> مدلِ آخرین نشست opencode را به آن می‌دهد و pi با مدلی کار می‌کند که در pi انتخاب شده است.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">۱</span>
+          <div>
+            <p>مخزن را کلون کنید.</p>
+            <pre><code>git clone https://github.com/cocodedk/oc-vs-pi.git
+cd oc-vs-pi</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">۲</span>
+          <div>
+            <p>هر دو عامل را روی تسک اجرا کنید. بهصورت پیشفرض خروجی در <code>runs/</code> نوشته میشود؛ یک نام پوشه بدهید تا دسته نامدار نگه دارید.</p>
+            <pre><code>./run.sh
+./run.sh rounds</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">۳</span>
+          <div>
+            <p>جریانهای رویداد JSON را خلاصه کنید. <code>report.py</code> برای هر عامل مدل، ثانیه، فراخوانیها، توکنها، هزینه گزارششده و بررسیهای پنهان را چاپ میکند.</p>
+            <pre><code>python3 report.py
+python3 report.py rounds</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">۴</span>
+          <div>
+            <p>یک مخزن تولیدشده را مستقیم با بررسیهای پنهان بسنجید.</p>
+            <pre><code>python3 -I hidden/check.py runs/opencode</code></pre>
+          </div>
+        </li>
+      </ol>
+      <div class="note"><code>runs/</code> و <code>rounds/</code> عمداً در git-ignore هستند: لاگها تنظیمات خصوصی دارند و روی دستگاه خودتان میمانند. CI فقط شل و پایتون را لینت میکند چون عاملها به ورود نیاز دارند.</div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Apache-2.0 &nbsp;|&nbsp; © ۱۴۰۵ <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; ساخته شده توسط <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">بابک بندپی</a></p>
+    </div>
+  </footer>
+</body>
+</html>

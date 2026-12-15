@@ -1,0 +1,25 @@
+# oc-vs-pi
+
+> A small benchmark that runs the coding agents opencode and pi, each in a sandbox, on the same Roman numeral task and compares seconds, model calls, tokens, reported cost and 46 hidden checks across five rounds.
+
+The harness and results are public. Every round used one task (`prompt.md`), one model (`opencode-go/deepseek-v4.1-flash`, max thinking) and a fresh repository copied from `seed/`. Both agents passed all 46 hidden checks in all five rounds; the numbers are a small sample, not a winner.
+
+Both pages ship WebMCP tools via `document.modelContext.registerTool`, guarded so the page works unchanged where the API is absent.
+
+## Pages
+
+- [English benchmark page](https://oc-vs-pi.cocode.dk/): What was measured, the five-round results table, token and cost notes, and reproduction steps.
+- [Persian benchmark page](https://oc-vs-pi.cocode.dk/fa/): Persian translation of the same benchmark page, right to left.
+- [Source repository](https://github.com/cocodedk/oc-vs-pi): `run.sh`, `report.py`, sandbox wrappers, hidden checks and the project README.
+- [Sitemap](https://oc-vs-pi.cocode.dk/sitemap.xml): Both language versions with hreflang alternates.
+
+## WebMCP tools
+
+The module `website/webmcp.js` is loaded by both the English page (`/`) and the Persian page (`/fa/`). Each page declares two read-only tools:
+
+- `describe`: Returns the page language, title, main heading, section headings and declared tool names. No input parameters.
+- `get_results`: Returns the five-round results table as JSON with the model name and each round's opencode and pi seconds, model calls and hidden checks. No input parameters.
+
+## Optional
+
+- [Robots rules](https://oc-vs-pi.cocode.dk/robots.txt): Crawl policy pointing to the sitemap.
