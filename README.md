@@ -19,7 +19,9 @@ A small benchmark harness that runs `opencode` and `pi` on the same coding task.
 - `opencode` CLI, logged in.
 - `pi` CLI, logged in.
 - `srt` sandbox plus the `agent-box.sh` script sourced by both files in `boxes/`.
-- `bash`, `python3`, `bc` and `git`.
+- `bash`, `python3`, `bc`, `git`, `timeout` (GNU coreutils) and `gio` (GLib, for `gio trash`): Linux.
+- `agent-box.sh` from the agent-sandboxing skill: both files in `boxes/` source it from an absolute path near the top; change that line to where your copy is.
+- The same model in both agents: `run.sh` passes opencode the model of its latest session and pi uses the model picked in pi, so pick the same model and thinking level in each first. `opencode.model` in the output folder records what opencode got; `report.py` prints both.
 
 ### Run
 ```sh

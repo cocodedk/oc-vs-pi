@@ -79,7 +79,7 @@ tbody th, tbody td { font-family: var(--mono); font-size: .9rem; }
 .legend li { padding-inline-start: 1.1rem; position: relative; }
 .legend li::before { content: ""; position: absolute; inset-inline-start: 0; top: .62em; width: .42rem; height: .42rem; background: var(--accent); }
 .steps { margin: 1.5rem 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
-.steps li { display: grid; grid-template-columns: 2rem 1fr; gap: .85rem; align-items: start; }
+.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .85rem; align-items: start; }
 .step-num { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 .85rem/1 var(--mono); }
 .steps p { margin-bottom: .5rem; }
 pre { margin: .5rem 0 0; padding: .9rem 1rem; overflow-x: auto; background: var(--ink); color: var(--paper); border-radius: 3px; font: .84rem/1.6 var(--mono); }

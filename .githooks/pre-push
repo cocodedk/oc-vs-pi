@@ -5,6 +5,9 @@ set -eu
 remote_url="${2:-}"
 
 case "$remote_url" in
+  *..*)  # a dot-segment can lead outside cocodedk
+    echo "pre-push: refusing: push URL has a dot-segment: $remote_url" >&2
+    exit 1 ;;
   https://github.com/cocodedk/*|git@github.com:cocodedk/*|ssh://git@github.com/cocodedk/*) ;;
   *)
     echo "pre-push: refusing: push URL is not under github.com/cocodedk" >&2

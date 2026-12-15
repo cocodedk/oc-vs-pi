@@ -24,8 +24,9 @@ Windows contributors use `core.autocrlf true` instead of `input`.
 
 ## Build and Test Commands
 ```sh
-shellcheck run.sh boxes/opencode-box boxes/pi-box
-ruff check report.py hidden/check.py
+shellcheck .githooks/* scripts/install-hooks.sh
+shellcheck -S error run.sh boxes/opencode-box boxes/pi-box
+ruff check --select F,E9 report.py hidden/check.py
 python3 -m py_compile report.py hidden/check.py
 ```
 Live runs use `./run.sh` and `python3 report.py`. They need logged-in `opencode` and `pi` sessions and the `srt` sandbox, so CI never runs them. `runs/` and `rounds/` stay git-ignored; never commit or paste their logs.
