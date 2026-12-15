@@ -54,6 +54,9 @@ h1 .vs { color: var(--accent); }
 .lead { margin: 0; max-width: 48rem; font-size: clamp(1.06rem, 2vw, 1.28rem); line-height: 1.55; color: #262a2f; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .chips li { border: 1px solid var(--ink); border-radius: 999px; padding: .35rem .75rem; font: 600 .74rem/1.4 var(--mono); }
+.chip-model { display: inline-flex; align-items: center; gap: .45rem; }
+.chip-logo { width: auto; height: 1rem; }
+.inline-logo { width: auto; height: 1em; vertical-align: -.12em; }
 .byline { margin: 0; font-size: .92rem; color: var(--muted); }
 section { padding-block: clamp(2.25rem, 5vw, 3.5rem); border-bottom: 1px solid var(--rule); }
 section:last-child { border-bottom: 0; }
@@ -66,6 +69,7 @@ p:last-child { margin-bottom: 0; }
 .card:nth-child(2) { border-top-color: var(--teal); }
 .card .tag { font: 700 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .card p { font-size: .95rem; }
+.card .logo { display: block; width: 2rem; height: 2rem; margin-bottom: .55rem; }
 .note { margin-block: 1.5rem 0; padding: 1rem 1.15rem; border-inline-start: 3px solid var(--teal); background: var(--card); font-size: .95rem; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--ink); background: var(--card); }
 table { width: 100%; min-width: 36rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -88,6 +92,7 @@ p code, li code, td code { background: #e9e4d8; padding: .08em .3em; border-radi
 pre code { background: none; padding: 0; color: inherit; }
 footer { padding-block: 2rem 2.5rem; font-size: .86rem; color: var(--muted); }
 footer p { margin: 0; }
+.trademarks { margin-top: .5rem; font-size: .8rem; }
 [dir="rtl"] body { font-family: "Vazirmatn Arabic", "Vazirmatn Latin", Tahoma, sans-serif; }
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .eyebrow { letter-spacing: 0; }
 [dir="rtl"] h1 { max-width: 22ch; line-height: 1.18; }
