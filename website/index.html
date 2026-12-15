@@ -34,25 +34,7 @@
   <meta name="twitter:image" content="https://oc-vs-pi.cocode.dk/og.png">
   <meta name="twitter:image:alt" content="opencode vs pi benchmark card with five round timings and 46/46 hidden checks.">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "oc-vs-pi",
-    "description": "A small benchmark harness that runs the coding agents opencode and pi in sandboxes on the same Roman numeral task and reports seconds, model calls, tokens, pi's list-price estimate and 46 hidden checks.",
-    "url": "https://oc-vs-pi.cocode.dk/",
-    "downloadUrl": "https://github.com/cocodedk/oc-vs-pi",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux, macOS",
-    "inLanguage": "en",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": {
-      "@type": "Person",
-      "name": "Babak Bandpey",
-      "url": "https://cocode.dk",
-      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
-    },
-    "codeRepository": "https://github.com/cocodedk/oc-vs-pi"
-  }
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "oc-vs-pi", "description": "A small benchmark harness that runs the coding agents opencode and pi in sandboxes on the same Roman numeral task and reports seconds, model calls, tokens, pi's list-price estimate and 46 hidden checks.", "url": "https://oc-vs-pi.cocode.dk/", "downloadUrl": "https://github.com/cocodedk/oc-vs-pi", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS", "inLanguage": "en", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "author": {"@type": "Person", "name": "Babak Bandpey", "url": "https://cocode.dk", "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]}, "codeRepository": "https://github.com/cocodedk/oc-vs-pi"}
   </script>
   <script src="webmcp.js" defer></script>
 </head>
@@ -79,7 +61,7 @@
       <ul class="chips">
         <li>5 rounds</li>
         <li>46/46 hidden checks, both</li>
-        <li>opencode-go/deepseek-v4.1-flash</li>
+        <li class="chip-model"><img class="chip-logo" src="logos/deepseek.svg" alt="DeepSeek logo" width="195" height="41">opencode-go/deepseek-v4.1-flash</li>
         <li>max thinking</li>
       </ul>
       <p class="byline">Built by <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a>. Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a>.</p>
@@ -91,11 +73,13 @@
       <p>The task asks for <code>roman.py</code> and <code>test_roman.py</code> using only the Python standard library: <code>to_roman</code> converts 1 to 3999 into standard subtractive form, <code>from_roman</code> converts back, and invalid input raises <code>ValueError</code>. Each run starts in a fresh git repository copied from <code>seed/</code>, and both agents get the same model: <code>opencode-go/deepseek-v4.1-flash</code> with max thinking.</p>
       <div class="cards">
         <article class="card">
+          <img class="logo" src="logos/opencode.svg" alt="opencode logo" width="32" height="32">
           <span class="tag">opencode</span>
           <h3>Sandbox: boxes/opencode-box</h3>
           <p>Ran through the same opencode-go subscription as pi; nothing was paid per run, so opencode records $0.0000. Input per run was roughly 4k to 5k tokens, with 2 to 4 model calls.</p>
         </article>
         <article class="card">
+          <img class="logo" src="logos/pi.svg" alt="pi logo" width="32" height="32">
           <span class="tag">pi</span>
           <h3>Sandbox: boxes/pi-box</h3>
           <p>pi computes about $0.002 per run from its own per-token list prices; this is an estimate, not money paid. Input per run was roughly 8.5k to 9.7k tokens, with 2 to 4 model calls.</p>
@@ -141,7 +125,7 @@
     <section id="verdict" aria-labelledby="verdict-title">
       <p class="eyebrow">Verdict</p>
       <h2 id="verdict-title">Verdict for deepseek-v4.1-flash</h2>
-      <p class="verdict-lead"><strong>Verdict for opencode and pi on this task with <code>opencode-go/deepseek-v4.1-flash</code> (max thinking):</strong> neither is better.</p>
+      <p class="verdict-lead"><strong>Verdict for opencode and pi on this task with <img class="inline-logo" src="logos/deepseek.svg" alt="DeepSeek logo" width="195" height="41"> <code>opencode-go/deepseek-v4.1-flash</code> (max thinking):</strong> neither is better.</p>
       <ul class="legend verdict-points">
         <li>On this task, neither is better: both passed all 46 hidden checks in every round, and model calls were close (opencode 3–4 per run, 17 total; pi 2–4, 15 total). pi was slightly faster on average (mean 24.8 s vs 29.0 s; median 23 s vs 26 s), but faster in only 3 of 5 rounds, and the spread within each tool is larger than the gap between them.</li>
         <li>When the difference could matter: if you pay per input token or work near a context limit, opencode's leaner prompts are the advantage seen here (about 4–5k input tokens per run vs 8.5–9.7k for pi, roughly half); if you care about a few seconds per run, pi was slightly quicker on average. Both ran on the same opencode-go subscription and nothing was paid per run; pi's dollar figure of about $0.002 per run is its own list-price estimate, not money spent.</li>
@@ -193,6 +177,7 @@ python3 report.py rounds</code></pre>
   <footer>
     <div class="wrap">
       <p>Apache-2.0 &nbsp;|&nbsp; © 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p>
+      <p class="trademarks">The opencode, pi and DeepSeek logos are trademarks of their owners, used only to name the tools compared.</p>
     </div>
   </footer>
 </body>
