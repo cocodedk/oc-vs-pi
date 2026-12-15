@@ -7,6 +7,10 @@
   const NO_INPUT = { type: "object", properties: {}, additionalProperties: false };
   const READ_ONLY = { readOnlyHint: true };
 
+  function cleanText(el) {
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+
   async function describe() {
     const heading = document.querySelector("h1");
     const sections = Array.from(document.querySelectorAll("main h2"));
@@ -14,9 +18,9 @@
       ok: true,
       lang: document.documentElement.lang || "en",
       title: document.title,
-      heading: heading ? heading.textContent.replace(/\s+/g, " ").trim() : "",
-      sections: sections.map((h) => h.textContent.replace(/\s+/g, " ").trim()),
-      tools: ["describe", "get_results"],
+      heading: cleanText(heading),
+      sections: sections.map(cleanText),
+      tools: ["describe", "get_results", "get_verdict"],
     };
   }
 
@@ -32,6 +36,15 @@
       hidden_checks: row.dataset.hiddenChecks || "",
     }));
     return { ok: true, model: table.dataset.model || "", rounds };
+  }
+
+  async function getVerdict() {
+    const lang = document.documentElement.lang || "en";
+    const section = document.getElementById("verdict");
+    if (!section) return { ok: false, lang, verdict: "", points: [] };
+    const lead = section.querySelector(".verdict-lead");
+    const points = Array.from(section.querySelectorAll(".verdict-points li")).map(cleanText);
+    return { ok: Boolean(lead), lang, verdict: cleanText(lead), points };
   }
 
   const tools = [
@@ -50,6 +63,14 @@
       inputSchema: NO_INPUT,
       annotations: READ_ONLY,
       execute: getResults,
+    },
+    {
+      name: "get_verdict",
+      title: "Get the benchmark verdict",
+      description: "Returns this page's verdict as JSON with the lead sentence and the four points on when the result could matter and what it cannot tell you.",
+      inputSchema: NO_INPUT,
+      annotations: READ_ONLY,
+      execute: getVerdict,
     },
   ];
 

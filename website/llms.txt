@@ -8,17 +8,18 @@ Both pages ship WebMCP tools via `document.modelContext.registerTool`, guarded s
 
 ## Pages
 
-- [English benchmark page](https://oc-vs-pi.cocode.dk/): What was measured, the five-round results table, token and cost notes, and reproduction steps.
-- [Persian benchmark page](https://oc-vs-pi.cocode.dk/fa/): Persian translation of the same benchmark page, right to left.
+- [English benchmark page](https://oc-vs-pi.cocode.dk/): What was measured, the Verdict section, the five-round results table, token and cost notes, and reproduction steps.
+- [Persian benchmark page](https://oc-vs-pi.cocode.dk/fa/): Persian translation of the same benchmark page, including the Verdict section, right to left.
 - [Source repository](https://github.com/cocodedk/oc-vs-pi): `run.sh`, `report.py`, sandbox wrappers, hidden checks and the project README.
 - [Sitemap](https://oc-vs-pi.cocode.dk/sitemap.xml): Both language versions with hreflang alternates.
 
 ## WebMCP tools
 
-The module `website/webmcp.js` is loaded by both the English page (`/`) and the Persian page (`/fa/`). Each page declares two read-only tools:
+The module `website/webmcp.js` is loaded by both the English page (`/`) and the Persian page (`/fa/`). Each page declares three read-only tools:
 
 - `describe`: Returns the page language, title, main heading, section headings and declared tool names. No input parameters.
 - `get_results`: Returns the five-round results table as JSON with the model name and each round's opencode and pi seconds, model calls and hidden checks. No input parameters.
+- `get_verdict`: Returns the page's Verdict section as JSON in the shape `{ ok, lang, verdict, points }`, with the verdict lead sentence and its four supporting points. No input parameters.
 
 ## Optional
 
