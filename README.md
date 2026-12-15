@@ -1,6 +1,6 @@
 # oc-vs-pi
 
-A small benchmark harness that runs `opencode` and `pi` on the same coding task. Each agent works in its own sandbox (`boxes/opencode-box`, `boxes/pi-box`) on a fresh git repository copied from `seed/`, and `report.py` reads their JSON event streams to print the model, seconds, reported cost, token counts and how many of the 46 hidden checks (`hidden/check.py`) pass.
+A small benchmark harness that runs `opencode` and `pi` on the same coding task. Each agent works in its own sandbox (`boxes/opencode-box`, `boxes/pi-box`) on a fresh git repository copied from `seed/`, and `report.py` reads their JSON event streams to print the model, seconds, pi's price estimate, token counts and how many of the 46 hidden checks (`hidden/check.py`) pass.
 
 ## Website
 - [English](https://oc-vs-pi.cocode.dk/)
@@ -9,7 +9,7 @@ A small benchmark harness that runs `opencode` and `pi` on the same coding task.
 ## Features
 - One task (`prompt.md`), one model, one seed repository for both agents.
 - Sandbox wrappers built on `srt`, so each agent sees only its repository and its own config.
-- `report.py` reads both JSON event streams and reports seconds, model calls, tokens and reported cost.
+- `report.py` reads both JSON event streams and reports seconds, model calls, tokens and pi's price estimate.
 - 46 hidden checks cover known conversions, round-trip 1 to 3999 and `ValueError` on invalid input.
 - Bilingual project page with WebMCP tools and a site `llms.txt`.
 
@@ -54,7 +54,7 @@ Five rounds, one task, one model (`opencode-go/deepseek-v4.1-flash`, max thinkin
 | 5 | 26 | 20 | 3 | 3 | 46/46 both |
 
 - Input tokens per run: opencode about 4k to 5k, pi about 8.5k to 9.7k.
-- Reported cost: opencode $0.0000 (subscription, not reported), pi about $0.002.
+- Cost: both ran on the same opencode-go subscription, so nothing was paid per run; opencode records $0.0000 and pi computes its own list-price estimate of about $0.002 per run (not money spent).
 - Five rounds, one task and one model show both agents solved the task every time. They do not crown a winner.
 
 ## Architecture

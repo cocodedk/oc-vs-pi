@@ -1,6 +1,6 @@
 # oc-vs-pi
 
-> A small benchmark that runs the coding agents opencode and pi, each in a sandbox, on the same Roman numeral task and compares seconds, model calls, tokens, reported cost and 46 hidden checks across five rounds.
+> A small benchmark that runs the coding agents opencode and pi, each in a sandbox, on the same Roman numeral task and compares seconds, model calls, tokens, pi's list-price estimate and 46 hidden checks across five rounds.
 
 The harness and results are public. Every round used one task (`prompt.md`), one model (`opencode-go/deepseek-v4.1-flash`, max thinking) and a fresh repository copied from `seed/`. Both agents passed all 46 hidden checks in all five rounds; the numbers are a small sample, not a winner.
 
@@ -8,7 +8,7 @@ Both pages ship WebMCP tools via `document.modelContext.registerTool`, guarded s
 
 ## Pages
 
-- [English benchmark page](https://oc-vs-pi.cocode.dk/): What was measured, the Verdict section, the five-round results table, token and cost notes, and reproduction steps.
+- [English benchmark page](https://oc-vs-pi.cocode.dk/): What was measured, the Verdict section, the five-round results table, token notes and pi's list-price estimate, and reproduction steps.
 - [Persian benchmark page](https://oc-vs-pi.cocode.dk/fa/): Persian translation of the same benchmark page, including the Verdict section, right to left.
 - [Source repository](https://github.com/cocodedk/oc-vs-pi): `run.sh`, `report.py`, sandbox wrappers, hidden checks and the project README.
 - [Sitemap](https://oc-vs-pi.cocode.dk/sitemap.xml): Both language versions with hreflang alternates.

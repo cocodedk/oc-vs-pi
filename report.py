@@ -1,4 +1,4 @@
-"""report.py: one bullet per agent from runs/: model, thinking, seconds, cost, tokens, hidden checks passed."""
+"""report.py: one bullet per agent from runs/: model, thinking, seconds, pi's price estimate, tokens, hidden checks passed."""
 import json
 import pathlib
 import subprocess
@@ -50,6 +50,6 @@ def check(agent):
 for name, fn in (("opencode", opencode), ("pi", pi)):
     model, level, t = fn()
     secs = float((RUNS / f"{name}.secs").read_text())
-    print(f"- **{name}**: {model} ({level}), {secs:.0f} s, ${t['cost']:.4f} reported, {t['steps']} model calls, "
+    print(f"- **{name}**: {model} ({level}), {secs:.0f} s, est. ${t['cost']:.4f} (list price, not paid), {t['steps']} model calls, "
           f"tokens in {t['input']} / out {t['output']} / reasoning {t['reasoning']} / cache read {t['cacheRead']} "
           f"/ cache write {t['cacheWrite']}, hidden checks {check(name)}")
